@@ -111,7 +111,7 @@ function setPhase(n,state,stat){const el=$('phase'+n);el.className='phase '+stat
 function resetPhases(){[1,2,3].forEach(n=>setPhase(n,'','No run yet'));logEl.innerHTML='';}
 function log(text){const li=document.createElement('li');li.textContent=new Date().toLocaleTimeString()+'  '+text;logEl.appendChild(li);logEl.scrollTop=logEl.scrollHeight;if(currentRun)currentRun.events.push(li.textContent);}
 function showMsg(text,kind){msgEl.textContent=text;msgEl.className='msg show '+kind;}
-function findOwner(line){
+function findOwner(line){line=line.replace(/^(action|todo)[:\s-]*/i,'');
  let m=line.match(/@([A-Z][a-z]+)/);if(m)return m[1];
  m=line.match(/owner[:\s]+([A-Z][a-z]+)/i);if(m)return m[1];
  m=line.match(/^([A-Z][a-z]+)\s+(will|to)\b/);if(m&&!/^(action|todo|please|we|the)$/i.test(m[1]))return m[1];
